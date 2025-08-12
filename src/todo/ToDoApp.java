@@ -1,0 +1,67 @@
+package todo;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class ToDoApp extends JFrame {
+    private DefaultListModel<String> taskListModel;
+    private JList<String> taskList;
+    private JTextField taskInput;
+
+    public ToDoApp() {
+        // Frame settings
+        setTitle("To-Do List App");
+        setSize(400, 400);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+
+        // Components
+        taskListModel = new DefaultListModel<>();
+        taskList = new JList<>(taskListModel);
+        taskInput = new JTextField(20);
+
+        JButton addButton = new JButton("Add Task");
+        JButton deleteButton = new JButton("Delete Task");
+
+        // Panel for input and buttons
+        JPanel panel = new JPanel();
+        panel.add(taskInput);
+        panel.add(addButton);
+        panel.add(deleteButton);
+
+        // Scrollable task list
+        JScrollPane scrollPane = new JScrollPane(taskList);
+
+        // Add to frame
+        add(panel, BorderLayout.NORTH);
+        add(scrollPane, BorderLayout.CENTER);
+
+        // Button actions
+        addButton.addActionListener(e -> {
+            String task = taskInput.getText().trim();
+            if (!task.isEmpty()) {
+                taskListModel.addElement(task);
+                taskInput.setText("");
+            } else {
+                JOptionPane.showMessageDialog(this, "Please enter a task!");
+            }
+        });
+
+        deleteButton.addActionListener(e -> {
+            int selectedIndex = taskList.getSelectedIndex();
+            if (selectedIndex != -1) {
+                taskListModel.remove(selectedIndex);
+            } else {
+                JOptionPane.showMessageDialog(this, "Please select a task to delete!");
+            }
+        });
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            new ToDoApp().setVisible(true);
+        });
+    }
+}
+
+
